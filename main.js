@@ -50,8 +50,8 @@ setTimeout(() => {
 const projects = {
   'Portfolio Website': {
     title: 'Portfolio Website', subtitle: '個人作品集網站 · AI 協作實作',
-    desc: '將個人作品與經歷整合為一個網站，作為應徵網站數位設計實習的展示。這個網站由我使用 Claude AI 協助製作，是我運用 AI 工具進行網站製作與 Vibe Coding 的實作案例。',
-    year: '2026', role: '個人作品集製作 / AI 協作', tools: 'Claude AI · HTML / CSS / JavaScript · GitHub Pages',
+    desc: '將個人作品與經歷整合為一個網站，作為應徵網站數位設計實習的展示。我先請 Claude AI 生成作品集架構，再依自己的需求請它修正，並親自編修網站中的資訊。Claude 協助生成架構與修改版本；我負責提出調整需求與修改個人內容，讓網站逐步符合自己的作品展示需求。',
+    year: '2026', role: '需求提出 / 內容編修 / AI 協作', tools: 'Claude AI · HTML / CSS / JavaScript · GitHub Pages',
     tags: ['網站設計', 'AI 協作', 'Vibe Coding', '個人作品集'],
   },
   'Procuber': {
