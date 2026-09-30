@@ -821,35 +821,3 @@ footer::before {
 /* detail panel max-height increase for media */
 .detail-panel.open { max-height: 2000px; }
 
-
-/* Internship portfolio refinements */
-:root { --text-meta: #c3a8a8; --muted2: #c3a8a8; }
-.hero-desc { max-width: 650px; font-size: 16px; line-height: 1.9; }
-.hero-work-link { display: inline-block; color: var(--text); text-decoration: none; border-bottom: 1px solid #ee8585; padding: 8px 0; margin-top: 12px; font-size: 16px; }
-.about-p, .detail-desc, .event-desc, .case-note p { font-size: 16px; line-height: 1.9; }
-.meta-label, .d-meta-label, .events-label, .event-role { color: #ee8585; }
-.skill-cat, .p-tag, .detail-tag, .chip, .meta-label, .d-meta-label, .social-link, .footer-link, .about-avatar-sub, .close-btn { font-size: 14px; }
-.skill-row { gap: 16px; flex-wrap: wrap; }
-.project-row:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #ee8585; outline-offset: 6px; }
-.detail-panel:not(.open) { visibility: hidden; }
-.detail-panel.open { max-height: none; visibility: visible; }
-.detail-subtitle { color: var(--text-meta); font-size: 14px; margin: 12px 0 24px; }
-.portfolio-case { background: var(--surface); border: 1px solid var(--border2); padding: 32px; }
-.case-kicker { font-size: 12px; letter-spacing: .12em; color: #ee8585; }
-.portfolio-case h3 { font-size: clamp(28px, 3vw, 42px); line-height: 1.5; margin: 24px 0; font-weight: 400; }
-.case-note { border-top: 1px solid var(--border2); padding: 20px 0; }
-.case-note h4 { font-size: 14px; color: #ee8585; margin-bottom: 8px; font-weight: 400; }
-.case-note p { color: var(--text-sub); }
-.detail-left, .detail-right { min-width: 0; }
-.event-meta, .social-row, .footer-links { flex-wrap: wrap; }
-@media (max-width: 768px) {
- .detail-inner { padding: 32px 16px; gap: 28px; }
- .portfolio-case { padding: 24px; }
- .hero-bottom { flex-wrap: wrap; gap: 24px; }
- .nav-links { display: flex; gap: 16px; }
- .nav-links a { font-size: 14px; letter-spacing: 0; }
- .nav-logo { font-size: 14px; }
- .skill-cat { letter-spacing: 0; }
-}
-@media (hover: none), (pointer: coarse) { body { cursor: auto; } .cursor, .cursor-ring { display: none; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .fade { opacity: 1; transform: none; } }

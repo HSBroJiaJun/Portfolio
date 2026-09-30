@@ -48,12 +48,6 @@ setTimeout(() => {
 
 // ─── Project data ───────────────────────────────────────────────
 const projects = {
-  'Portfolio Website': {
-    title: 'Portfolio Website', subtitle: '個人作品集網站 · AI 協作實作',
-    desc: '將個人作品與經歷整合為一個網站，作為應徵網站數位設計實習的展示。我先請 Claude AI 生成作品集架構，再依自己的需求請它修正，並親自編修網站中的資訊。Claude 協助生成架構與修改版本；我負責提出調整需求與修改個人內容，讓網站逐步符合自己的作品展示需求。',
-    year: '2026', role: '需求提出 / 內容編修 / AI 協作', tools: 'Claude AI · HTML / CSS / JavaScript · GitHub Pages',
-    tags: ['網站設計', 'AI 協作', 'Vibe Coding', '個人作品集'],
-  },
   'Procuber': {
     title: 'Procuber',
     subtitle: '互動音樂裝置',
@@ -78,7 +72,7 @@ const projects = {
     desc: '一個可以收聽與認識專輯的網頁，裡面收錄了我和另一位組員各自喜歡的15張專輯，簡單的UI介面與操作，讓使用者可以快速地瀏覽以及認識這些專輯。',
     year: '2024',
     role: '網頁設計 / UI設計',
-    tools: 'HTML / CSS / JS · Adobe Illustrator',
+    tools: 'HTML / CSS / JS · Adobe Ai',
     tags: ['互動式網頁', '前端設計', '音樂'],
   },
   'Additional Works': {
@@ -214,7 +208,6 @@ function openDetail(key, triggerRow) {
   // Close prev
   if (currentOpenPanel && currentOpenPanel !== panel) {
     currentOpenPanel.classList.remove('open');
-    currentOpenPanel.previousElementSibling.setAttribute('aria-expanded', 'false');
     const prevRow = currentOpenPanel.previousElementSibling;
     if (prevRow && prevRow.classList.contains('project-row')) {
       const a = prevRow.querySelector('.p-arrow'); if (a) a.textContent = '↓';
@@ -224,7 +217,6 @@ function openDetail(key, triggerRow) {
   const isOpen = panel.classList.contains('open');
   if (isOpen) {
     panel.classList.remove('open');
-    panel.previousElementSibling.setAttribute('aria-expanded', 'false');
     const a = triggerRow.querySelector('.p-arrow'); if (a) a.textContent = '↓';
     currentOpenPanel = null;
     return;
@@ -242,7 +234,6 @@ function openDetail(key, triggerRow) {
   panel.querySelector('.detail-tags').innerHTML = data.tags.map(t => `<span class="detail-tag">${t}</span>`).join('');
 
   panel.classList.add('open');
-  triggerRow.setAttribute('aria-expanded', 'true');
   currentOpenPanel = panel;
   const a = triggerRow.querySelector('.p-arrow'); if (a) a.textContent = '↑';
 
@@ -252,13 +243,7 @@ function openDetail(key, triggerRow) {
   setTimeout(() => { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
 }
 
-document.querySelectorAll('.project-row[data-key]').forEach((row, index) => {
-  row.tabIndex = 0;
-  row.setAttribute('role', 'button');
-  row.setAttribute('aria-expanded', 'false');
-  row.nextElementSibling.id = 'project-panel-' + index;
-  row.setAttribute('aria-controls', row.nextElementSibling.id);
-  row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); row.click(); } });
+document.querySelectorAll('.project-row[data-key]').forEach(row => {
   row.addEventListener('click', () => openDetail(row.dataset.key, row));
 });
 
@@ -271,7 +256,6 @@ document.addEventListener('click', e => {
     const panel = detailCloseBtn.closest('.detail-panel');
     if (!panel) return;
     panel.classList.remove('open');
-    panel.previousElementSibling.setAttribute('aria-expanded', 'false');
     const row = panel.previousElementSibling;
     if (row && row.classList.contains('project-row')) {
       const a = row.querySelector('.p-arrow'); if (a) a.textContent = '↓';
